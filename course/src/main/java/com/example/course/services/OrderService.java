@@ -2,6 +2,7 @@ package com.example.course.services;
 
 import com.example.course.entities.Order;
 import com.example.course.repositories.OrderRepository;
+import com.example.course.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,9 +19,8 @@ public class OrderService {
         return repository.findAll();
     }
 
-    public Order findById(Long id){
+    public Order findById(Long id) {
         Optional<Order> obj = repository.findById(id);
-        return obj.orElseThrow(() ->
-                new RuntimeException("Pedido não encontrado!"));
+        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
     }
 }
